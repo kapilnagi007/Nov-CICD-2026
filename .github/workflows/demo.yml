@@ -25,7 +25,7 @@ jobs:
 
       - name: Install Dependencies
         working-directory: inferno-app
-        run: npm Install
+        run: npm install
 
       - name: Run Test
         working-directory: inferno-app
