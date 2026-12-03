@@ -1,0 +1,33 @@
+name: Inferno-React APP CICD Workflows
+
+on:
+  push:
+    branches:
+      main
+
+  pull_request:
+    branches:
+      main
+
+jobs:
+  build-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: action/checkout@v6
+
+      - name: Setup NodeJS
+        uses: action/setup-node@v6
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        working-directory: Inferno-app
+        run: npm Install
+
+      - name: Run Test
+        working-directory: Inferno-app
+        run: npm test -- --watchAll = false
+        
