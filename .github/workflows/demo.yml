@@ -29,5 +29,5 @@ jobs:
 
       - name: Run Test
         working-directory: inferno-app
-        run: npm test -- --watchAll = false
+        run: npm test -- --watchAll=false
 
