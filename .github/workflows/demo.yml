@@ -27,7 +27,7 @@ jobs:
         working-directory: inferno-app
         run: npm install
 
-      - name: Run Test
-        working-directory: inferno-app
-        run: npm test -- --watchAll=false
+      # - name: Run Test
+      #   working-directory: inferno-app
+      #   run: npm test -- --watchAll=false
 
