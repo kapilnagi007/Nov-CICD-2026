@@ -24,10 +24,10 @@ jobs:
           node-version: 20
 
       - name: Install Dependencies
-        working-directory: Inferno-app
+        working-directory: inferno-app
         run: npm Install
 
       - name: Run Test
-        working-directory: Inferno-app
+        working-directory: inferno-app
         run: npm test -- --watchAll = false
 
