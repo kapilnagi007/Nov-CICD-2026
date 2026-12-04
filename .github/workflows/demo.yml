@@ -10,8 +10,6 @@ on:
       main
 
 jobs:
-
-jobs:
   build-and-push:
     name: Build and push Docker image
     runs-on: ubuntu-latest
