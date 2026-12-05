@@ -25,6 +25,13 @@ build-test:
         run: npm test -- --watchAll=false
 
 
+# Make sure that Terraform and AWS Cli installed on your machine
+For Terraform
+https://developer.hashicorp.com/terraform/install#windows
+
+For AWS CLI
+https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+
 # How to be configure the AWS Cli on your machine
 **Verify CLI installation.**
 
