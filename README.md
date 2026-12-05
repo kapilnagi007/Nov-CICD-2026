@@ -27,12 +27,15 @@ build-test:
 
 # How to be configure the AWS Cli on your machine
 **Verify CLI installation.**
+
 aws --version
 
 **Run the setup wizard.**
+
 aws configure
 
 **Input your details.**
+
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
 
 AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
@@ -42,6 +45,7 @@ Default region name [None]: ap-south-1
 Default output format [None]: json
 
 **Test the connection**
+
 aws sts get-caller-identity
 
 
