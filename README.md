@@ -55,4 +55,23 @@ Default output format [None]: json
 
 aws sts get-caller-identity
 
+# Terraform Commands
+**Terraform init**
+to install the libraries and plugins.
+
+**Terraform fmt**
+format the terraform files
+
+**Terraform validate**
+validating the terraform syntax
+
+**Terraform plan**
+blueprint of the resources to be created
+
+**Terraform apply**
+to be finalised and created the resources in the AWS Provider
+
+**Terraform destroy**
+to remove/delete the resources from the AWS Provider
+
 
