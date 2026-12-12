@@ -18,6 +18,27 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Sonarqube Setup
+        uses: SonarSource/sonarqube-scan-action@8.5.1
+        with:
+          projectBaseDir: app/src
+          args: >
+            "-Dsonar.projectName=inferno-app"
+            -Dsonar.projectKey=inferno-app
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.sources=lib/
+            -Dsonar.tests=tests/
+            -Dsonar.test.exclusions=tests/**
+            -Dsonar.verbose=true
+
+      - name: SonarQube Quality Gate Check
+        uses: sonarsource/sonarqube-quality-gate-action@v1
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}  
+
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -27,13 +48,30 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCER_PASSWORD }}
 
-      - name: Build and Push Docker Image
+      - name: Build the Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/inferno-app:${{ github.sha }}
+
+      - name: Trivy Image scanning
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: '${{ secrets.DOCKER_USERNAME }}/inferno-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL, HIGH'
+
+      - name: Push the Docker Image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/inferno-app:${{ github.sha }}
-            ${{ secrets.DOCKER_USERNAME }}/inferno-app:latest
 
 
