@@ -19,9 +19,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Sonarqube Setup
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         with:
-          projectBaseDir: app/src
+          projectBaseDir: inferno-app/src
           args: >
             "-Dsonar.projectName=inferno-app"
             -Dsonar.projectKey=inferno-app
