@@ -20,12 +20,9 @@ jobs:
 
       - name: Sonarqube Setup
         uses: SonarSource/sonarqube-scan-action@v6
-        with:
-          projectBaseDir: inferno-app/src
-          args: >
-            "-Dsonar.projectName=inferno-app"
-            -Dsonar.projectKey=inferno-app
-            -Dsonar.sources= .
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}  
 
       - name: SonarQube Quality Gate Check
         uses: sonarsource/sonarqube-quality-gate-action@v1
