@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Sonarqube Setup
-        uses: SonarSource/sonarqube-scan-action@8.5.1
+        uses: SonarSource/sonarqube-scan-action@v4
         with:
           projectBaseDir: app/src
           args: >
