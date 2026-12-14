@@ -12,7 +12,6 @@ COPY inferno-app/ .
 
 RUN npm run build
 
-
 # Stage 2 - Nginx Web app
 
 FROM nginx:alpine
